@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>RestoManager Pro — Login</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  :root {
+    --deep:#0b0f19; --bg:#121826; --surface:#1c2536; --card:#232e42; --text:#ffffff; --muted:#94a3b8;
+    --emerald:#10b981; --indigo:#6366f1; --amber:#f59e0b; --rose:#f43f5e; --violet:#8b5cf6; --cyan:#06b6d4;
+  }
+  body { background: var(--deep); display: flex; align-items: center; justify-content: center; min-height: 100vh; font-family: 'Inter', system-ui, -apple-system, Segoe UI, Roboto, sans-serif; color: var(--text); padding: 24px; }
+  .mesh { position: fixed; inset: 0; z-index: -1;
+    background: radial-gradient(circle at 20% 30%, rgba(99,102,241,0.18), transparent 45%),
+                radial-gradient(circle at 80% 70%, rgba(244,63,94,0.12), transparent 45%);
+  }
+  .card {
+    width: 100%; max-width: 400px;
+    background: rgba(35,46,66,0.5); border-radius: 44px; border: 1px solid rgba(255,255,255,0.12);
+    backdrop-filter: blur(20px); padding: 40px 32px;
+    box-shadow: 0 24px 60px rgba(0,0,0,0.5);
+    animation: fadeUp 0.8s ease-out both;
+  }
+  @keyframes fadeUp { from { opacity: 0; transform: translateY(24px); } to { opacity: 1; transform: translateY(0); } }
+  .brand { text-align: center; margin-bottom: 32px; }
+  .brand .icon {
+    width: 72px; height: 72px; border-radius: 20px;
+    background: linear-gradient(135deg, var(--indigo), var(--indigo-end));
+    display: grid; place-items: center; margin: 0 auto 16px; color: #fff; font-size: 38px;
+    box-shadow: 0 0 40px rgba(99,102,241,0.5);
+  }
+  .brand h1 { font-size: 32px; font-weight: 900; letter-spacing: -1px; }
+  .brand p { color: var(--muted); font-size: 15px; font-weight: 500; margin-top: 6px; }
+  .field { margin-bottom: 20px; }
+  .field label { display: block; font-size: 13px; font-weight: 800; color: var(--muted); margin-bottom: 10px; letter-spacing: 0.4px; }
+  .field input {
+    width: 100%; padding: 16px 18px; border-radius: 20px;
+    background: rgba(255,255,255,0.06); border: 1.5px solid rgba(255,255,255,0.12);
+    color: #fff; font-size: 15px; font-weight: 600; outline: none;
+    transition: border-color 0.2s, box-shadow 0.2s;
+  }
+  .field input:focus { border-color: var(--indigo); box-shadow: 0 0 25px rgba(99,102,241,0.35); }
+  .field input::placeholder { color: rgba(255,255,255,0.45); }
+  .forgot { text-align: right; margin-bottom: 26px; }
+  .forgot a { color: var(--indigo); font-size: 13px; font-weight: 700; text-decoration: none; }
+  .btn {
+    width: 100%; padding: 16px; border-radius: 20px; border: none; color: #fff;
+    font-size: 17px; font-weight: 800; letter-spacing: 0.5px; cursor: pointer;
+    background: linear-gradient(135deg, var(--indigo), var(--indigo-end));
+    box-shadow: 0 0 30px rgba(99,102,241,0.5); transition: transform 0.14s, filter 0.14s;
+  }
+  .btn:active { transform: scale(0.95); filter: brightness(1.15); }
+  .btn.outline { margin-top: 16px; background: transparent; border: 2px solid rgba(255,255,255,0.25); box-shadow: none; }
+  .btn.outline:active { filter: none; background: rgba(255,255,255,0.08); }
+  .divider { margin: 26px 0; display: flex; align-items: center; gap: 12px; color: var(--muted); font-size: 11px; font-weight: 800; letter-spacing: 1.5px; }
+  .divider::before, .divider::after { content: ''; flex: 1; height: 1px; background: rgba(255,255,255,0.12); }
+  .social { display: flex; flex-direction: column; gap: 12px; }
+  .social-btn {
+    width: 100%; padding: 14px; border-radius: 16px; border: 1.5px solid rgba(255,255,255,0.15);
+    background: rgba(255,255,255,0.06); color: #fff; font-weight: 700; font-size: 14px;
+    cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 10px; transition: transform 0.14s;
+  }
+  .social-btn:active { transform: scale(0.96); border-color: var(--indigo); }
+  .signup { margin-top: 26px; text-align: center; }
+  .signup span { color: var(--muted); font-size: 14px; }
+  .signup a { color: var(--emerald); font-weight: 800; text-decoration: none; }
+</style>
+</head>
+<body>
+  <div class="mesh"></div>
+  <div class="card">
+    <div class="brand">
+      <div class="icon">&#127859;</div>
+      <h1>RestoManager</h1>
+      <p>Sign in to your restaurant</p>
+    </div>
+    <div class="field">
+      <label>Email</label>
+      <input type="email" placeholder="admin@restaurant.com">
+    </div>
+    <div class="field">
+      <label>Password</label>
+      <input type="password" placeholder="••••••••">
+    </div>
+    <div class="forgot"><a href="#">Forgot password?</a></div>
+    <button class="btn">Sign In</button>
+    <button class="btn outline">Continue as Guest</button>
+    <div class="divider">OR</div>
+    <div class="social">
+      <button class="social-btn">&#129474; Continue with Google</button>
+      <button class="social-btn">&#128251; Continue with Apple</button>
+    </div>
+    <div class="signup">
+      <span>Don't have an account?</span> <a href="#">Create account</a>
+    </div>
+  </div>
+</body>
+</html>

@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>RestoManager Pro — White Settings</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  :root {
+    --bg:#ffffff; --surface:#f8fafc; --card:#ffffff; --text:#0f172a; --muted:#64748b; --border:#e2e8f0;
+    --emerald:#10b981; --indigo:#6366f1; --amber:#f59e0b; --rose:#f43f5e; --violet:#8b5cf6; --cyan:#06b6d4;
+  }
+  body { background:#f1f5f9; font-family:'Inter',system-ui,-apple-system,Segoe UI,Roboto,sans-serif; color:var(--text); padding:24px; }
+  .mesh { position:fixed; inset:0; z-index:-1; background:radial-gradient(circle at 20% 30%, rgba(139,92,246,0.07), transparent 45%); }
+  .header { padding:44px 24px 16px; display:flex; align-items:center; justify-content:space-between; }
+  .brand { display:flex; align-items:center; gap:12px; }
+  .brand-icon { width:44px; height:44px; border-radius:14px; background:linear-gradient(135deg,var(--violet),#7c3aed); display:grid; place-items:center; color:#fff; font-size:24px; box-shadow:0 0 30px rgba(139,92,246,0.4); }
+  .brand-text h1 { font-size:20px; font-weight:900; letter-spacing:-0.5px; }
+  .brand-text p { color:var(--muted); font-size:12.5px; font-weight:600; }
+  .section { margin-bottom:24px; animation:fadeUp 0.6s ease-out both; }
+  .section:nth-child(3){animation-delay:0.1s}
+  .sec-head { display:flex; align-items:center; gap:12px; margin-bottom:20px; }
+  .sec-accent { width:6px; height:20px; border-radius:3px; }
+  .sec-head h2 { font-size:18px; font-weight:900; letter-spacing:-0.4px; }
+  .sec-sub { color:var(--muted); font-size:13px; font-weight:500; margin-top:6px; }
+  .row { padding:16px 18px; border-radius:24px; background:var(--card); border:1px solid var(--border); backdrop-filter:blur(10px); display:flex; align-items:center; gap:16px; margin-bottom:12px; cursor:pointer; transition:transform .14s, border-color .14s; box-shadow:0 6px 16px rgba(0,0,0,0.05); }
+  .row:nth-child(1){animation-delay:60ms}.row:nth-child(2){animation-delay:120ms}.row:nth-child(3){animation-delay:180ms}
+  .row:nth-child(4){animation-delay:240ms}.row:nth-child(5){animation-delay:300ms}.row:nth-child(6){animation-delay:360ms}
+  .row:active { transform:scale(0.97); border-color:var(--indigo); }
+  .row .icon { width:46px; height:46px; border-radius:14px; display:grid; place-items:center; color:#fff; font-size:22px; }
+  .row .icon.em { background:rgba(16,185,129,0.18); border:1.5px solid rgba(16,185,129,0.5); color:var(--emerald); box-shadow:0 0 20px rgba(16,185,129,0.35); }
+  .row .icon.in { background:rgba(99,102,241,0.18); border:1.5px solid rgba(99,102,241,0.5); color:var(--indigo); box-shadow:0 0 20px rgba(99,102,241,0.35); }
+  .row .icon.am { background:rgba(245,158,11,0.18); border:1.5px solid rgba(245,158,11,0.5); color:var(--amber); box-shadow:0 0 20px rgba(245,158,11,0.35); }
+  .row .icon.ro { background:rgba(244,63,94,0.18); border:1.5px solid rgba(244,63,94,0.5); color:var(--rose); box-shadow:0 0 20px rgba(244,63,94,0.35); }
+  .row .text { flex:1; }
+  .row .text b { color:#000; font-size:15px; font-weight:800; }
+  .row .text span { color:var(--muted); font-size:13px; font-weight:500; }
+  .toggle { width:52px; height:28px; border-radius:14px; background:rgba(15,23,42,0.08); position:relative; cursor:pointer; transition:background .2s; border:1px solid var(--border); }
+  .toggle.on { background:var(--emerald); box-shadow:0 0 20px rgba(16,185,129,0.5); border-color:var(--emerald); }
+  .toggle .knob { position:absolute; top:2px; left:2px; width:24px; height:24px; background:#fff; border-radius:50%; transition:transform .2s cubic-bezier(.4,0,.2,1); box-shadow:0 2px 6px rgba(0,0,0,0.15); }
+  .toggle.on .knob { transform:translateX(24px); }
+  .row .chev { color:var(--muted); font-size:20px; }
+  .signout { margin-top:10px; padding:20px; border-radius:28px; border:none; color:#fff; font-weight:800; font-size:16px; background:linear-gradient(135deg,var(--rose),#e11d48); box-shadow:0 0 30px rgba(244,63,94,0.5); cursor:pointer; width:100%; }
+  .signout:active { transform:scale(0.96); filter:brightness(1.15); }
+  .navbar { margin-top:30px; height:64px; border-radius:34px; background:rgba(255,255,255,0.9); border:1px solid var(--border); backdrop-filter:blur(16px); display:flex; justify-content:space-around; align-items:center; box-shadow:0 8px 24px rgba(0,0,0,0.05); }
+  .nav-item { width:70px; display:flex; flex-direction:column; align-items:center; gap:6px; cursor:pointer; }
+  .nav-item.active { filter:drop-shadow(0 0 12px rgba(139,92,246,0.6)); }
+  .nav-item.active .lbl { color:var(--violet); }
+  .nav-item .icon { font-size:22px; color:var(--muted); }
+  .nav-item.active .icon { color:#fff; }
+  .nav-item .lbl { font-size:11px; font-weight:800; color:var(--muted); }
+  @keyframes fadeUp { from{opacity:0;transform:translateY(14px)} to{opacity:1;transform:translateY(0)} }
+</style>
+</head>
+<body>
+  <div class="mesh"></div>
+  <div class="header">
+    <div class="brand"><div class="brand-icon">&#9998;</div><div class="brand-text"><h1>Settings</h1><p>Preferences & account</p></div></div>
+    <div class="btn-circle" style="width:40px;height:40px;border-radius:12px;border:1.5px solid var(--border);background:var(--surface);display:grid;place-items:center;font-size:18px;color:var(--text);">&#9432;</div>
+  </div>
+  <div class="section">
+    <div class="sec-head"><div class="sec-accent" style="background:var(--emerald)"></div><h2>Preferences</h2></div>
+    <p class="sec-sub">Customize your RestoManager experience.</p>
+    <div class="row"><div class="icon em">&#128222;</div><div class="text"><b>Notifications</b><span>Push, email & SMS alerts</span></div><div class="toggle on"><div class="knob"></div></div></div>
+    <div class="row"><div class="icon in">&#127996;</div><div class="text"><b>Dark Mode</b><span>Use dark theme</span></div><div class="toggle on"><div class="knob"></div></div></div>
+    <div class="row"><div class="icon em">&#127925;</div><div class="text"><b>Sound Effects</b><span>Button click & alert sounds</span></div><div class="toggle on"><div class="knob"></div></div></div>
+    <div class="row"><div class="icon am">&#128659;</div><div class="text"><b>Haptics</b><span>Vibration feedback on press</span></div><div class="toggle on"><div class="knob"></div></div></div>
+    <div class="row"><div class="icon in">&#128187;</div><div class="text"><b>Auto Backup</b><span>Daily cloud backup</span></div><div class="chev">&#10095;</div></div>
+    <div class="row"><div class="icon ro">&#128075;</div><div class="text"><b>Language</b><span>English · हिन्दी</span></div><div class="chev">&#10095;</div></div>
+  </div>
+  <div class="section">
+    <div class="sec-head"><div class="sec-accent" style="background:var(--rose)"></div><h2>Account</h2></div>
+    <p class="sec-sub">Profile, security & sign out.</p>
+    <div class="row"><div class="icon in">&#128100;</div><div class="text"><b>Edit Profile</b><span>Update name, email & photo</span></div><div class="chev">&#10095;</div></div>
+    <div class="row"><div class="icon ro">&#128274;</div><div class="text"><b>Change Password</b><span>Update your account password</span></div><div class="chev">&#10095;</div></div>
+  </div>
+  <button class="signout">Sign Out</button>
+  <div class="navbar">
+    <div class="nav-item"><div class="icon">&#127968;</div><div class="lbl">Dashboard</div></div>
+    <div class="nav-item"><div class="icon">&#128736;</div><div class="lbl">Tables</div></div>
+    <div class="nav-item"><div class="icon">&#128203;</div><div class="lbl">Orders</div></div>
+    <div class="nav-item active"><div class="icon">&#9998;</div><div class="lbl">Settings</div></div>
+  </div>
+</body>
+</html>

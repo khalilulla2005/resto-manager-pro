@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Input, Order, Settings Row Demos</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  :root {
+    --deep:#0b0f19; --bg:#121826; --surface:#1c2536; --card:#232e42; --text:#ffffff; --muted:#94a3b8;
+    --emerald:#10b981; --indigo:#6366f1; --amber:#f59e0b; --rose:#f43f5e; --violet:#8b5cf6; --cyan:#06b6d4;
+  }
+  body { background:radial-gradient(circle at 20% 30%, rgba(139,92,246,0.14), transparent 50%), var(--deep); font-family:'Inter',system-ui,-apple-system,Segoe UI,Roboto,sans-serif; color:var(--text); min-height:100vh; padding:40px 20px; }
+  .mesh { position:fixed; inset:0; z-index:-1; background:radial-gradient(circle at 80% 70%, rgba(244,63,94,0.1), transparent 45%); }
+  h1 { font-size:30px; font-weight:900; letter-spacing:-0.5px; margin-bottom:8px; }
+  p.sub { color:var(--muted); font-size:15px; font-weight:500; margin-bottom:40px; }
+  .wrap { max-width:620px; margin:0 auto; }
+  .card { background:rgba(35,46,66,0.45); border:1px solid rgba(255,255,255,0.08); border-radius:28px; padding:24px; backdrop-filter:blur(12px); margin-bottom:24px; }
+  .card h3 { font-size:15px; font-weight:800; color:var(--text); margin-bottom:16px; display:flex; align-items:center; gap:8px; }
+  .badge { font-size:11px; font-weight:900; padding:2px 8px; border-radius:6px; background:rgba(255,255,255,0.08); color:var(--muted); border:1px solid rgba(255,255,255,0.1); }
+
+  /* Inputs */
+  .field { margin-bottom:18px; }
+  .field label { display:block; font-size:13px; font-weight:800; color:var(--muted); margin-bottom:9px; letter-spacing:0.4px; }
+  .field input {
+    width:100%; padding:16px 18px; border-radius:20px; background:rgba(255,255,255,0.06); border:1.5px solid rgba(255,255,255,0.14);
+    color:#fff; font-size:15px; font-weight:600; outline:none; transition:border-color .2s, box-shadow .2s;
+  }
+  .field input:focus { border-color:var(--indigo); box-shadow:0 0 28px rgba(99,102,241,0.4); }
+  .field input::placeholder { color:rgba(255,255,255,0.45); }
+
+  /* Order row */
+  .order { padding:16px; border-radius:22px; background:rgba(35,46,66,0.4); border:1px solid rgba(255,255,255,0.08); backdrop-filter:blur(10px); display:flex; align-items:center; gap:14px; cursor:pointer; transition:transform .14s, border-color .14s, box-shadow .14s; }
+  .order:active { transform:scale(0.97); border-color:var(--amber); box-shadow:0 0 30px rgba(255,255,255,0.1); }
+  .order .table { width:48px; height:48px; border-radius:14px; display:grid; place-items:center; color:#fff; font-weight:900; font-size:16px; border:1.5px solid currentColor; }
+  .order .table.em { color:var(--emerald); box-shadow:0 0 20px rgba(16,185,129,0.4); }
+  .order .table.in { color:var(--indigo); box-shadow:0 0 20px rgba(99,102,241,0.4); }
+  .order .text { flex:1; }
+  .order .text b { color:#fff; font-size:14.5px; font-weight:800; }
+  .order .text span { color:var(--muted); font-size:13px; }
+  .order .row { margin-top:6px; display:flex; gap:14px; }
+  .order .row span { color:#fff; font-size:13px; font-weight:600; }
+  .badge-s { padding:5px 10px; border-radius:10px; font-size:11px; font-weight:900; letter-spacing:0.4px; }
+  .badge-s.pending { background:rgba(245,158,11,0.15); color:var(--amber); border:1px solid rgba(245,158,11,0.4); }
+  .badge-s.preparing { background:rgba(99,102,241,0.15); color:var(--indigo); border:1px solid rgba(99,102,241,0.4); }
+  .badge-s.ready { background:rgba(16,185,129,0.15); color:var(--emerald); border:1px solid rgba(16,185,129,0.4); }
+
+  /* Settings row */
+  .srow { padding:16px 18px; border-radius:22px; background:rgba(35,46,66,0.4); border:1px solid rgba(255,255,255,0.08); backdrop-filter:blur(10px); display:flex; align-items:center; gap:14px; cursor:pointer; transition:transform .14s, border-color .14s; }
+  .srow:active { transform:scale(0.97); border-color:var(--indigo); }
+  .srow .icon { width:44px; height:44px; border-radius:12px; display:grid; place-items:center; color:#fff; font-size:20px; }
+  .srow .icon.em { background:rgba(16,185,129,0.18); border:1.5px solid rgba(16,185,129,0.5); color:var(--emerald); box-shadow:0 0 20px rgba(16,185,129,0.35); }
+  .srow .icon.in { background:rgba(99,102,241,0.18); border:1.5px solid rgba(99,102,241,0.5); color:var(--indigo); box-shadow:0 0 20px rgba(99,102,241,0.35); }
+  .srow .icon.am { background:rgba(245,158,11,0.18); border:1.5px solid rgba(245,158,11,0.5); color:var(--amber); box-shadow:0 0 20px rgba(245,158,11,0.35); }
+  .srow .text { flex:1; }
+  .srow .text b { color:#fff; font-size:15px; font-weight:800; }
+  .srow .text span { color:var(--muted); font-size:13px; font-weight:500; }
+  .srow .chev { color:var(--muted); font-size:20px; }
+
+  /* Toggle */
+  .toggle { width:52px; height:28px; border-radius:14px; background:rgba(255,255,255,0.12); position:relative; cursor:pointer; transition:background .2s; }
+  .toggle.on { background:var(--emerald); box-shadow:0 0 20px rgba(16,185,129,0.5); }
+  .toggle .knob { position:absolute; top:2px; left:2px; width:24px; height:24px; background:#fff; border-radius:50%; transition:transform .2s cubic-bezier(.4,0,.2,1); box-shadow:0 2px 6px rgba(0,0,0,0.3); }
+  .toggle.on .knob { transform:translateX(24px); }
+
+  .log { margin-top:12px; padding:12px 16px; border-radius:12px; background:rgba(255,255,255,0.05); font-size:13px; color:var(--muted); border:1px dashed rgba(255,255,255,0.15); min-height:44px; display:flex; align-items:center; gap:10px; }
+  .log .dot { width:8px; height:8px; border-radius:50%; background:var(--emerald); box-shadow:0 0 10px var(--emerald); }
+</style>
+</head>
+<body>
+<div class="mesh"></div>
+<h1>Input, Order & Settings Rows</h1>
+<p class="sub">Focus inputs (glow), tap rows (scale + border glow), toggle switches.</p>
+
+<div class="wrap">
+  <div class="card">
+    <h3><span class="badge">Premium Inputs</span>Focus Animation</h3>
+    <div class="field">
+      <label>Email</label>
+      <input type="email" placeholder="admin@restaurant.com">
+    </div>
+    <div class="field">
+      <label>Password</label>
+      <input type="password" placeholder="••••••••">
+    </div>
+    <div class="log">Focus: border turns indigo + 28px glow</div>
+  </div>
+
+  <div class="card">
+    <h3><span class="badge">Order Row</span>Tap to Open</h3>
+    <div class="order">
+      <div class="table em">#12</div>
+      <div class="text"><b>Sarah M.</b><span>3 items</span></div>
+      <div class="row"><span class="badge-s preparing">Preparing</span><span>₹1,450</span></div>
+    </div>
+    <div class="order">
+      <div class="table in">#7</div>
+      <div class="text"><b>James K.</b><span>2 items</span></div>
+      <div class="row"><span class="badge-s pending">Pending</span><span>₹890</span></div>
+    </div>
+    <div class="order">
+      <div class="table am">#3</div>
+      <div class="text"><b>Elena R.</b><span>4 items</span></div>
+      <div class="row"><span class="badge-s ready">Ready</span><span>₹2,100</span></div>
+    </div>
+    <div class="log">Pressed: scale 0.97 + amber border glow</div>
+  </div>
+
+  <div class="card">
+    <h3><span class="badge">Settings Row</span>Toggle + Nav</h3>
+    <div class="srow">
+      <div class="icon em">&#128222;</div>
+      <div class="text"><b>Notifications</b><span>Push, email & SMS alerts</span></div>
+      <div class="toggle on"><div class="knob"></div></div>
+    </div>
+    <div class="srow">
+      <div class="icon in">&#127996;</div>
+      <div class="text"><b>Dark Mode</b><span>Use dark theme</span></div>
+      <div class="toggle on"><div class="knob"></div></div>
+    </div>
+    <div class="srow">
+      <div class="icon am">&#128736;</div>
+      <div class="text"><b>Tables</b><span>Floor plan management</span></div>
+      <div class="chev">&#10095;</div>
+    </div>
+    <div class="log">Pressed: scale 0.97 + indigo border glow; toggle slides</div>
+  </div>
+</div>
+</body>
+</html>

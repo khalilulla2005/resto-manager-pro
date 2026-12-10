@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Button Demos — Gradient</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  :root {
+    --deep:#0b0f19; --bg:#121826; --surface:#1c2536; --card:#232e42; --text:#ffffff; --muted:#94a3b8;
+    --emerald:#10b981; --emerald-end:#059669; --indigo:#6366f1; --indigo-end:#4f46e5; --amber:#f59e0b; --amber-end:#d97706;
+    --rose:#f43f5e; --rose-end:#e11d48; --violet:#8b5cf6; --violet-end:#7c3aed; --cyan:#06b6d4; --cyan-end:#0891b2;
+  }
+  body { background: radial-gradient(circle at 20% 30%, rgba(99,102,241,0.15), transparent 50%), var(--deep); font-family:'Inter',system-ui,-apple-system,Segoe UI,Roboto,sans-serif; color:var(--text); min-height:100vh; padding:40px 20px; }
+  .mesh { position:fixed; inset:0; z-index:-1; background:radial-gradient(circle at 80% 70%, rgba(16,185,129,0.12), transparent 45%); }
+  h1 { font-size:30px; font-weight:900; letter-spacing:-0.5px; margin-bottom:8px; }
+  p.sub { color:var(--muted); font-size:15px; font-weight:500; margin-bottom:40px; }
+  .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(260px,1fr)); gap:24px; max-width:1100px; margin:0 auto; }
+  .card { background:rgba(35,46,66,0.4); border:1px solid rgba(255,255,255,0.08); border-radius:24px; padding:26px; backdrop-filter:blur(12px); display:flex; flex-direction:column; gap:14px; }
+  .card h3 { font-size:15px; font-weight:800; color:var(--text); margin-bottom:6px; display:flex; align-items:center; gap:8px; }
+  .badge { font-size:11px; font-weight:900; padding:2px 8px; border-radius:6px; background:rgba(255,255,255,0.08); color:var(--muted); border:1px solid rgba(255,255,255,0.1); }
+  .actions { display:flex; flex-direction:column; gap:12px; }
+
+  /* ---------- Buttons ---------- */
+  .btn-base {
+    width:100%; padding:16px; border-radius:16px; border:none; color:#fff; font-size:15px; font-weight:800; letter-spacing:0.5px;
+    cursor:pointer; transition:transform .14s cubic-bezier(.4,0,.2,1), filter .14s, box-shadow .14s; outline:none; display:flex; align-items:center; justify-content:center; gap:10px;
+  }
+  .btn-base:active { transform:scale(0.94); }
+
+  .btn-gradient { background:linear-gradient(135deg,var(--emerald),var(--emerald-end)); box-shadow:0 0 30px rgba(16,185,129,0.5); }
+  .btn-gradient:active { box-shadow:0 0 45px rgba(16,185,129,0.9); filter:brightness(1.15); }
+
+  .btn-indigo { background:linear-gradient(135deg,var(--indigo),var(--indigo-end)); box-shadow:0 0 30px rgba(99,102,241,0.5); }
+  .btn-indigo:active { box-shadow:0 0 45px rgba(99,102,241,0.9); }
+
+  .btn-amber { background:linear-gradient(135deg,var(--amber),var(--amber-end)); box-shadow:0 0 30px rgba(245,158,11,0.5); color:#000; }
+  .btn-amber:active { box-shadow:0 0 45px rgba(245,158,11,0.9); }
+
+  .btn-rose { background:linear-gradient(135deg,var(--rose),var(--rose-end)); box-shadow:0 0 30px rgba(244,63,94,0.5); }
+  .btn-rose:active { box-shadow:0 0 45px rgba(244,63,94,0.9); }
+
+  .btn-glass {
+    background:rgba(255,255,255,0.08); border:1.5px solid rgba(255,255,255,0.2); color:#fff; box-shadow:none;
+  }
+  .btn-glass:active { background:rgba(255,255,255,0.16); border-color:var(--indigo); box-shadow:0 0 30px rgba(99,102,241,0.5); }
+
+  .btn-outline {
+    background:transparent; border:2px solid var(--violet); color:var(--violet); box-shadow:none;
+  }
+  .btn-outline:active { background:var(--violet); color:#fff; box-shadow:0 0 35px rgba(139,92,246,0.6); }
+
+  .btn-solid {
+    background:var(--card); color:var(--text); border:1px solid rgba(255,255,255,0.12); box-shadow:0 12px 24px rgba(0,0,0,0.3);
+  }
+  .btn-solid:active { transform:scale(0.96); box-shadow:0 6px 12px rgba(0,0,0,0.4); background:rgba(35,46,66,0.8); }
+
+  .btn-sm { width:auto; padding:10px 20px; font-size:13px; }
+  .btn-lg { padding:22px; font-size:17px; border-radius:20px; }
+
+  .icon { font-size:18px; }
+  .log { margin-top:14px; padding:12px 16px; border-radius:12px; background:rgba(255,255,255,0.05); font-size:13px; color:var(--muted); border:1px dashed rgba(255,255,255,0.15); min-height:44px; display:flex; align-items:center; gap:10px; }
+  .log .dot { width:8px; height:8px; border-radius:50%; background:var(--emerald); box-shadow:0 0 10px var(--emerald); animation:blink 1s infinite; }
+  @keyframes blink { 0%,100%{opacity:.4} 50%{opacity:1} }
+</style>
+</head>
+<body>
+<div class="mesh"></div>
+<h1>Gradient Buttons</h1>
+<p class="sub">Press each button — scale down, glow intensifies, shadow collapses.</p>
+
+<div class="grid">
+  <div class="card">
+    <h3><span class="badge">Emerald</span>Primary Action</h3>
+    <button class="btn-base btn-gradient btn-lg"><span class="icon">&#10003;</span>Confirm Order</button>
+    <button class="btn-base btn-gradient btn-sm"><span class="icon">&#9998;</span>Edit</button>
+    <div class="log"><div class="dot"></div>Pressed: gradient fills + glow</div>
+  </div>
+  <div class="card">
+    <h3><span class="badge">Indigo</span>Secondary Action</h3>
+    <button class="btn-base btn-indigo btn-lg"><span class="icon">&#128196;</span>Save Changes</button>
+    <button class="btn-base btn-indigo btn-sm"><span class="icon">&#128465;</span>Download</button>
+    <div class="log"><div class="dot"></div>Pressed: indigo glow pulse</div>
+  </div>
+  <div class="card">
+    <h3><span class="badge">Amber</span>Warning Action</h3>
+    <button class="btn-base btn-amber btn-lg"><span class="icon">&#9888;</span>Apply Discount</button>
+    <button class="btn-base btn-amber btn-sm"><span class="icon">&#128733;</span>Hold Table</button>
+    <div class="log"><div class="dot"></div>Pressed: amber glow</div>
+  </div>
+  <div class="card">
+    <h3><span class="badge">Rose</span>Destructive Action</h3>
+    <button class="btn-base btn-rose btn-lg"><span class="icon">&#128465;</span>Delete Item</button>
+    <button class="btn-base btn-rose btn-sm"><span class="icon">&#10006;</span>Cancel</button>
+    <div class="log"><div class="dot"></div>Pressed: rose glow</div>
+  </div>
+</div>
+
+<div class="grid" style="margin-top:30px;">
+  <div class="card">
+    <h3><span class="badge">Glass</span>Frosted</h3>
+    <button class="btn-base btn-glass btn-lg"><span class="icon">&#128100;</span>Guest Mode</button>
+    <button class="btn-base btn-glass btn-sm"><span class="icon">&#128101;</span>Profile</button>
+    <div class="log"><div class="dot"></div>Pressed: glass fills + border glow</div>
+  </div>
+  <div class="card">
+    <h3><span class="badge">Outline</span>Border</h3>
+    <button class="btn-base btn-outline btn-lg"><span class="icon">&#9873;</span>Learn More</button>
+    <button class="btn-base btn-outline btn-sm"><span class="icon">&#128522;</span>Help</button>
+    <div class="log"><div class="dot"></div>Pressed: fills violet</div>
+  </div>
+  <div class="card">
+    <h3><span class="badge">Solid</span>Surface</h3>
+    <button class="btn-base btn-solid btn-lg"><span class="icon">&#128719;</span>Draft Order</button>
+    <button class="btn-base btn-solid btn-sm"><span class="icon">&#128204;</span>Notes</button>
+    <div class="log"><div class="dot"></div>Pressed: darkens surface</div>
+  </div>
+  <div class="card">
+    <h3><span class="badge">All sizes</span>Responsive</h3>
+    <button class="btn-base btn-gradient btn-sm"><span class="icon">&#9654;</span>Small</button>
+    <button class="btn-base btn-gradient" style="padding:14px;"><span class="icon">&#9654;</span>Medium</button>
+    <button class="btn-base btn-gradient btn-lg"><span class="icon">&#9654;</span>Large</button>
+    <div class="log"><div class="dot"></div>All sizes press to 0.94</div>
+  </div>
+</div>
+</body>
+</html>

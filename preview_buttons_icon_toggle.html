@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Button Demos — Icon, Toggle, Chip, Nav</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  :root {
+    --deep:#0b0f19; --bg:#121826; --surface:#1c2536; --card:#232e42; --text:#ffffff; --muted:#94a3b8;
+    --emerald:#10b981; --indigo:#6366f1; --amber:#f59e0b; --rose:#f43f5e; --violet:#8b5cf6; --cyan:#06b6d4;
+  }
+  body { background:radial-gradient(circle at 20% 30%, rgba(139,92,246,0.15), transparent 50%), var(--deep); font-family:'Inter',system-ui,-apple-system,Segoe UI,Roboto,sans-serif; color:var(--text); min-height:100vh; padding:40px 20px; }
+  .mesh { position:fixed; inset:0; z-index:-1; background:radial-gradient(circle at 80% 70%, rgba(244,63,94,0.12), transparent 45%); }
+  h1 { font-size:30px; font-weight:900; letter-spacing:-0.5px; margin-bottom:8px; }
+  p.sub { color:var(--muted); font-size:15px; font-weight:500; margin-bottom:40px; }
+  .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(280px,1fr)); gap:24px; max-width:1100px; margin:0 auto; }
+  .card { background:rgba(35,46,66,0.4); border:1px solid rgba(255,255,255,0.08); border-radius:24px; padding:26px; backdrop-filter:blur(12px); display:flex; flex-direction:column; gap:14px; }
+  .card h3 { font-size:15px; font-weight:800; color:var(--text); margin-bottom:6px; display:flex; align-items:center; gap:8px; }
+  .badge { font-size:11px; font-weight:900; padding:2px 8px; border-radius:6px; background:rgba(255,255,255,0.08); color:var(--muted); border:1px solid rgba(255,255,255,0.1); }
+  .actions { display:flex; flex-direction:column; gap:10px; }
+
+  .btn-base { width:100%; padding:14px; border-radius:14px; border:none; color:#fff; font-size:14px; font-weight:800; cursor:pointer; transition:transform .14s, box-shadow .14s; display:flex; align-items:center; justify-content:center; gap:8px; outline:none; }
+  .btn-base:active { transform:scale(0.94); }
+  .btn-social { background:rgba(255,255,255,0.08); border:1.5px solid rgba(255,255,255,0.15); }
+  .btn-social:active { border-color:var(--indigo); box-shadow:0 0 25px rgba(99,102,241,0.5); background:rgba(255,255,255,0.14); }
+  .btn-icon { width:48px; height:48px; border-radius:14px; background:rgba(255,255,255,0.06); border:1.5px solid rgba(255,255,255,0.1); color:#fff; font-size:20px; cursor:pointer; transition:transform .14s, box-shadow .14s; display:grid; place-items:center; }
+  .btn-icon:active { transform:scale(0.9); box-shadow:0 0 25px var(--emerald); }
+
+  /* Toggle */
+  .toggle-wrap { display:flex; align-items:center; gap:14px; }
+  .toggle { width:52px; height:28px; border-radius:14px; background:rgba(255,255,255,0.12); position:relative; cursor:pointer; transition:background .2s; }
+  .toggle.on { background:var(--emerald); box-shadow:0 0 20px rgba(16,185,129,0.5); }
+  .toggle .knob { position:absolute; top:2px; left:2px; width:24px; height:24px; background:#fff; border-radius:50%; transition:transform .2s cubic-bezier(.4,0,.2,1); box-shadow:0 2px 6px rgba(0,0,0,0.3); }
+  .toggle.on .knob { transform:translateX(24px); }
+
+  /* Chips */
+  .chips { display:flex; gap:8px; flex-wrap:wrap; }
+  .chip { padding:8px 14px; border-radius:22px; border:1.5px solid rgba(255,255,255,0.15); background:rgba(35,46,66,0.3); color:#fff; font-size:12px; font-weight:800; cursor:pointer; transition:all .15s; }
+  .chip:active { transform:scale(0.92); }
+  .chip.active { background:var(--amber); color:#000; box-shadow:0 0 20px rgba(245,158,11,0.5); border-color:transparent; }
+
+  /* Nav bar */
+  .navbar { margin-top:30px; height:64px; border-radius:34px; background:rgba(255,255,255,0.06); border:1px solid rgba(255,255,255,0.12); backdrop-filter:blur(16px); display:flex; justify-content:space-around; align-items:center; padding:0 12px; }
+  .nav-item { width:64px; display:flex; flex-direction:column; align-items:center; gap:5px; cursor:pointer; transition:all .2s; }
+  .nav-item:active { transform:scale(0.93); }
+  .nav-item.active { filter:drop-shadow(0 0 12px rgba(16,185,129,0.6)); }
+  .nav-item.active .lbl { color:var(--emerald); }
+  .nav-item .icon { font-size:22px; color:var(--muted); transition:color .2s; }
+  .nav-item.active .icon { color:#fff; }
+  .nav-item .lbl { font-size:11px; font-weight:800; color:var(--muted); }
+
+  .log { margin-top:14px; padding:12px 16px; border-radius:12px; background:rgba(255,255,255,0.05); font-size:13px; color:var(--muted); border:1px dashed rgba(255,255,255,0.15); min-height:44px; display:flex; align-items:center; gap:10px; }
+  .log .dot { width:8px; height:8px; border-radius:50%; background:var(--emerald); box-shadow:0 0 10px var(--emerald); }
+</style>
+</head>
+<body>
+<div class="mesh"></div>
+<h1>Icon, Toggle, Chip & Nav Actions</h1>
+<p class="sub">Every interactive control with working press animation.</p>
+
+<div class="grid">
+  <div class="card">
+    <h3><span class="badge">Social</span>OAuth Buttons</h3>
+    <div class="actions">
+      <button class="btn-base btn-social"><span class="icon">&#129474;</span>Continue with Google</button>
+      <button class="btn-base btn-social"><span class="icon">&#128251;</span>Continue with Apple</button>
+    </div>
+    <div class="log">Pressed: glass fills + indigo border glow</div>
+  </div>
+  <div class="card">
+    <h3><span class="badge">Icon</span>Action Buttons</h3>
+    <div style="display:flex; gap:10px; flex-wrap:wrap;">
+      <button class="btn-icon" title="Refresh">&#8635;</button>
+      <button class="btn-icon" title="Search">&#128269;</button>
+      <button class="btn-icon" title="Notify">&#128222;</button>
+      <button class="btn-icon" title="Print">&#9998;</button>
+    </div>
+    <div class="log">Pressed: scale 0.9 + emerald glow</div>
+  </div>
+  <div class="card">
+    <h3><span class="badge">Toggle</span>Switches</h3>
+    <div class="toggle-wrap">
+      <div class="toggle on"><div class="knob"></div></div>
+      <span style="font-weight:700; font-size:14px;">Sound Effects ON</span>
+    </div>
+    <div style="margin-top:12px;">
+      <div class="toggle-wrap">
+        <div class="toggle"><div class="knob"></div></div>
+        <span style="font-weight:700; font-size:14px;">Auto Backup OFF</span>
+      </div>
+    </div>
+    <div class="log">Pressed: knob slides + emerald glow</div>
+  </div>
+  <div class="card">
+    <h3><span class="badge">Filter</span>Status Chips</h3>
+    <div class="chips">
+      <div class="chip active">All</div>
+      <div class="chip">Pending</div>
+      <div class="chip">Preparing</div>
+      <div class="chip">Ready</div>
+      <div class="chip">Delivered</div>
+      <div class="chip">Cancelled</div>
+    </div>
+    <div class="log">Pressed: scale 0.92 + active amber glow</div>
+  </div>
+</div>
+
+<div class="card" style="margin-top:30px;">
+  <h3><span class="badge">Navigation</span>Bottom Bar Active States</h3>
+  <div class="navbar">
+    <div class="nav-item"><div class="icon">&#127968;</div><div class="lbl">Dashboard</div></div>
+    <div class="nav-item"><div class="icon">&#128736;</div><div class="lbl">Tables</div></div>
+    <div class="nav-item active"><div class="icon">&#128203;</div><div class="lbl">Orders</div></div>
+    <div class="nav-item"><div class="icon">&#9998;</div><div class="lbl">Settings</div></div>
+  </div>
+  <div class="log" style="margin-top:10px;">Active item: gradient fill + drop shadow glow</div>
+</div>
+</body>
+</html>

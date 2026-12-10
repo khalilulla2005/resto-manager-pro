@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>RestoManager Pro — White Orders</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  :root {
+    --bg:#ffffff; --surface:#f8fafc; --card:#ffffff; --text:#0f172a; --muted:#64748b; --border:#e2e8f0;
+    --emerald:#10b981; --indigo:#6366f1; --amber:#f59e0b; --rose:#f43f5e; --violet:#8b5cf6; --cyan:#06b6d4;
+  }
+  body { background:#f1f5f9; font-family:'Inter',system-ui,-apple-system,Segoe UI,Roboto,sans-serif; color:var(--text); padding:24px; }
+  .mesh { position:fixed; inset:0; z-index:-1; background:radial-gradient(circle at 20% 30%, rgba(245,158,11,0.07), transparent 45%); }
+  .header { padding:44px 24px 16px; display:flex; align-items:center; justify-content:space-between; }
+  .brand { display:flex; align-items:center; gap:12px; }
+  .brand-icon { width:44px; height:44px; border-radius:14px; background:linear-gradient(135deg,var(--amber),#d97706); display:grid; place-items:center; color:#fff; font-size:24px; box-shadow:0 0 30px rgba(245,158,11,0.4); }
+  .brand-text h1 { font-size:20px; font-weight:900; letter-spacing:-0.5px; }
+  .brand-text p { color:var(--muted); font-size:12.5px; font-weight:600; }
+  .btn-new { padding:12px 20px; border-radius:16px; border:none; color:#fff; font-weight:800; font-size:14px; background:linear-gradient(135deg,var(--amber),#d97706); box-shadow:0 0 25px rgba(245,158,11,0.5); cursor:pointer; }
+  .btn-new:active { transform:scale(0.95); }
+  .section { margin-bottom:24px; animation:fadeUp 0.6s ease-out both; }
+  .section:nth-child(3){animation-delay:0.1s}.section:nth-child(4){animation-delay:0.2s}
+  .sec-head { display:flex; align-items:center; gap:12px; margin-bottom:16px; }
+  .sec-accent { width:6px; height:20px; border-radius:3px; }
+  .sec-head h2 { font-size:18px; font-weight:900; letter-spacing:-0.4px; }
+  .sec-sub { color:var(--muted); font-size:13px; font-weight:500; margin-top:6px; }
+  .chips { display:flex; gap:10px; flex-wrap:wrap; margin-bottom:24px; }
+  .chip { padding:8px 16px; border-radius:24px; border:1.5px solid var(--border); background:var(--surface); color:var(--text); font-size:13px; font-weight:800; cursor:pointer; }
+  .chip.active { background:var(--amber); color:#000; box-shadow:0 0 20px rgba(245,158,11,0.5); border-color:transparent; }
+  .order { padding:18px; border-radius:24px; background:var(--card); border:1px solid var(--border); backdrop-filter:blur(10px); display:flex; align-items:center; gap:16px; margin-bottom:14px; cursor:pointer; transition:transform .14s, box-shadow .14s; animation:fadeUp .45s ease-out both; box-shadow:0 6px 16px rgba(0,0,0,0.05); }
+  .order:nth-child(1){animation-delay:60ms}.order:nth-child(2){animation-delay:120ms}.order:nth-child(3){animation-delay:180ms}
+  .order:nth-child(4){animation-delay:240ms}.order:nth-child(5){animation-delay:300ms}.order:nth-child(6){animation-delay:360ms}
+  .order:active { transform:scale(0.97); box-shadow:0 0 30px rgba(255,255,255,0.4); }
+  .order .table { width:52px; height:52px; border-radius:14px; display:grid; place-items:center; color:#fff; font-weight:900; font-size:16px; }
+  .order .table.em { background:rgba(16,185,129,0.18); border:1.5px solid rgba(16,185,129,0.5); color:var(--emerald); }
+  .order .table.in { background:rgba(99,102,241,0.18); border:1.5px solid rgba(99,102,241,0.5); color:var(--indigo); }
+  .order .text { flex:1; }
+  .order .text b { color:#000; font-size:14.5px; font-weight:800; }
+  .order .text span { color:var(--muted); font-size:13px; }
+  .order .row { margin-top:6px; display:flex; gap:16px; }
+  .order .row span { color:#000; font-size:13px; font-weight:600; }
+  .badge { padding:6px 12px; border-radius:10px; font-size:11px; font-weight:900; letter-spacing:0.4px; }
+  .badge.pending { background:rgba(245,158,11,0.15); color:var(--amber); border:1px solid rgba(245,158,11,0.4); }
+  .badge.preparing { background:rgba(99,102,241,0.15); color:var(--indigo); border:1px solid rgba(99,102,241,0.4); }
+  .badge.ready { background:rgba(16,185,129,0.15); color:var(--emerald); border:1px solid rgba(16,185,129,0.4); }
+  .badge.delivered { background:rgba(16,185,129,0.15); color:var(--emerald); border:1px solid rgba(16,185,129,0.4); }
+  .navbar { margin-top:30px; height:64px; border-radius:34px; background:rgba(255,255,255,0.9); border:1px solid var(--border); backdrop-filter:blur(16px); display:flex; justify-content:space-around; align-items:center; box-shadow:0 8px 24px rgba(0,0,0,0.05); }
+  .nav-item { width:70px; display:flex; flex-direction:column; align-items:center; gap:6px; cursor:pointer; }
+  .nav-item.active { filter:drop-shadow(0 0 12px rgba(245,158,11,0.6)); }
+  .nav-item.active .lbl { color:var(--amber); }
+  .nav-item .icon { font-size:22px; color:var(--muted); }
+  .nav-item.active .icon { color:#fff; }
+  .nav-item .lbl { font-size:11px; font-weight:800; color:var(--muted); }
+  @keyframes fadeUp { from{opacity:0;transform:translateY(14px)} to{opacity:1;transform:translateY(0)} }
+</style>
+</head>
+<body>
+  <div class="mesh"></div>
+  <div class="header">
+    <div class="brand"><div class="brand-icon">&#128203;</div><div class="brand-text"><h1>Orders</h1><p>KOT, billing & order tracking</p></div></div>
+    <button class="btn-new">New Order</button>
+  </div>
+  <div class="section">
+    <div class="sec-head"><div class="sec-accent" style="background:var(--amber)"></div><h2>Today's Orders</h2></div>
+    <p class="sec-sub">45 orders · ₹12,450 collected</p>
+    <div class="chips"><div class="chip active">All</div><div class="chip">Pending</div><div class="chip">Preparing</div><div class="chip">Ready</div><div class="chip">Delivered</div><div class="chip">Cancelled</div></div>
+    <div id="orders"></div>
+  </div>
+  <div class="navbar">
+    <div class="nav-item"><div class="icon">&#127968;</div><div class="lbl">Dashboard</div></div>
+    <div class="nav-item"><div class="icon">&#128736;</div><div class="lbl">Tables</div></div>
+    <div class="nav-item active"><div class="icon">&#128203;</div><div class="lbl">Orders</div></div>
+    <div class="nav-item"><div class="icon">&#9998;</div><div class="lbl">Settings</div></div>
+  </div>
+  <script>
+    const data=[{table:'#12',customer:'Sarah M.',items:'3 items',amount:'₹1,450',status:'Preparing',cls:'preparing'},{table:'#7',customer:'James K.',items:'2 items',amount:'₹890',status:'Pending',cls:'pending'},{table:'#3',customer:'Elena R.',items:'4 items',amount:'₹2,100',status:'Ready',cls:'ready'},{table:'#18',customer:'Mike T.',items:'1 item',amount:'₹340',status:'Delivered',cls:'delivered'},{table:'#22',customer:'Anna P.',items:'2 items',amount:'₹1,020',status:'Pending',cls:'pending'},{table:'#5',customer:'David L.',items:'5 items',amount:'₹3,200',status:'Preparing',cls:'preparing'}];
+    const el=document.getElementById('orders');
+    data.forEach((o,i)=>{const d=document.createElement('div'); d.className='order';
+      d.innerHTML=`<div class="table ${o.cls}">${o.table}</div><div class="text"><b>${o.customer}</b><span>${o.items}</span></div><div class="row"><span class="badge ${o.cls}">${o.status}</span><span>${o.amount}</span></div>`;
+      el.appendChild(d); });
+  </script>
+</body>
+</html>

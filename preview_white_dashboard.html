@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>RestoManager Pro — White Dashboard</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  :root {
+    --bg:#ffffff; --surface:#f8fafc; --card:#ffffff; --text:#0f172a; --muted:#64748b; --border:#e2e8f0;
+    --emerald:#10b981; --indigo:#6366f1; --amber:#f59e0b; --rose:#f43f5e; --violet:#8b5cf6; --cyan:#06b6d4;
+  }
+  body { background:#f1f5f9; font-family:'Inter',system-ui,-apple-system,Segoe UI,Roboto,sans-serif; color:var(--text); padding:24px; }
+  .mesh { position:fixed; inset:0; z-index:-1;
+    background: radial-gradient(circle at 20% 30%, rgba(99,102,241,0.06), transparent 45%);
+  }
+  .header { padding:44px 24px 16px; display:flex; align-items:center; justify-content:space-between; }
+  .brand { display:flex; align-items:center; gap:12px; }
+  .brand-icon { width:44px; height:44px; border-radius:14px; background:linear-gradient(135deg,var(--emerald),var(--emerald-end));
+    display:grid; place-items:center; color:#fff; font-size:24px; box-shadow:0 0 30px rgba(16,185,129,0.4); }
+  .brand-text h1 { font-size:20px; font-weight:900; letter-spacing:-0.5px; }
+  .brand-text p { color:var(--muted); font-size:12.5px; font-weight:600; }
+  .header-actions { display:flex; gap:10px; }
+  .btn-circle { width:40px; height:40px; border-radius:12px; border:1.5px solid var(--border); background:var(--surface);
+    cursor:pointer; display:grid; place-items:center; font-size:18px; transition:transform .14s, box-shadow .14s; color:var(--text); }
+  .btn-circle:active { transform:scale(0.94); box-shadow:0 0 25px rgba(255,255,255,0.6); }
+  .btn-circle.gradient:active { box-shadow:0 0 30px var(--emerald); background:linear-gradient(135deg,var(--emerald),var(--emerald-end)); border-color:transparent; color:#fff; }
+  .section { margin-bottom:30px; animation:fadeUp 0.6s ease-out both; }
+  .section:nth-child(3){animation-delay:0.1s}.section:nth-child(4){animation-delay:0.2s}.section:nth-child(5){animation-delay:0.3s}
+  .sec-head { display:flex; align-items:center; gap:12px; margin-bottom:16px; }
+  .sec-accent { width:6px; height:20px; border-radius:3px; }
+  .sec-head h2 { font-size:18px; font-weight:900; letter-spacing:-0.4px; }
+  .sec-sub { color:var(--muted); font-size:13px; font-weight:500; margin-top:6px; }
+  .stat-wrap { display:flex; gap:16px; flex-wrap:wrap; }
+  .stat { width:200px; padding:22px; background:var(--card); border-radius:40px; border:1px solid var(--border); display:flex; flex-direction:column; gap:20px; cursor:pointer; transition:transform .14s; box-shadow:0 12px 28px rgba(0,0,0,0.06); }
+  .stat:active { transform:scale(0.96); }
+  .stat .icon { width:46px; height:46px; border-radius:12px; display:grid; place-items:center; color:#fff; font-size:22px; }
+  .stat.emerald .icon { background:linear-gradient(135deg,var(--emerald),var(--emerald-end)); box-shadow:0 0 25px rgba(16,185,129,0.5); }
+  .stat.indigo .icon { background:linear-gradient(135deg,var(--indigo),#4f46e5); box-shadow:0 0 25px rgba(99,102,241,0.5); }
+  .stat.amber .icon { background:linear-gradient(135deg,var(--amber),#d97706); box-shadow:0 0 25px rgba(245,158,11,0.5); }
+  .stat.rose .icon { background:linear-gradient(135deg,var(--rose),#e11d48); box-shadow:0 0 25px rgba(244,63,94,0.5); }
+  .stat .val { font-size:30px; font-weight:900; letter-spacing:-0.5px; }
+  .stat .t { color:var(--muted); font-size:14px; font-weight:700; }
+  .stat .trend { font-size:11px; font-weight:800; color:#22c55e; display:flex; align-items:center; gap:6px; }
+  .actions-grid { display:grid; grid-template-columns:repeat(2,1fr); gap:16px; }
+  .action { padding:20px; background:var(--surface); border-radius:40px; border:1px solid var(--border); display:flex; align-items:center; gap:16px; cursor:pointer; transition:transform .14s, box-shadow .14s; }
+  .action:active { transform:scale(0.96); box-shadow:0 0 25px rgba(255,255,255,0.4); }
+  .action .circ { width:48px; height:48px; border-radius:14px; display:grid; place-items:center; color:#fff; font-size:24px; }
+  .action .lbl { font-size:16px; font-weight:800; }
+  .activity { display:flex; flex-direction:column; gap:10px; }
+  .act-item { padding:14px 16px; background:var(--surface); border-radius:14px; border:1px solid var(--border); display:flex; align-items:center; gap:14px; }
+  .act-item .avatar { width:34px; height:34px; border-radius:10px; display:grid; place-items:center; color:#fff; font-size:18px; }
+  .act-item .text { flex:1; }
+  .act-item .text b { color:#000; font-size:14.5px; font-weight:800; }
+  .act-item .text span { color:var(--muted); font-size:12px; font-weight:500; }
+  .act-item .ok { color:var(--emerald); font-weight:900; }
+  .navbar { margin-top:30px; height:64px; border-radius:34px; background:rgba(255,255,255,0.9); border:1px solid var(--border); backdrop-filter:blur(16px); display:flex; justify-content:space-around; align-items:center; box-shadow:0 8px 24px rgba(0,0,0,0.05); }
+  .nav-item { width:70px; display:flex; flex-direction:column; align-items:center; gap:6px; cursor:pointer; }
+  .nav-item.active { filter:drop-shadow(0 0 12px rgba(16,185,129,0.6)); }
+  .nav-item.active .lbl { color:var(--emerald); }
+  .nav-item .icon { font-size:22px; color:var(--muted); }
+  .nav-item.active .icon { color:#fff; }
+  .nav-item .lbl { font-size:11px; font-weight:800; color:var(--muted); }
+  @keyframes fadeUp { from{opacity:0;transform:translateY(14px)} to{opacity:1;transform:translateY(0)} }
+</style>
+</head>
+<body>
+  <div class="mesh"></div>
+  <div class="header">
+    <div class="brand"><div class="brand-icon">&#127859;</div><div class="brand-text"><h1>Restaurant Dashboard</h1><p>Premium Pro Max Edition</p></div></div>
+    <div class="header-actions"><div class="btn-circle">&#128222;</div><div class="btn-circle gradient">&#128100;</div></div>
+  </div>
+  <div class="section">
+    <div class="sec-head"><div class="sec-accent" style="background:linear-gradient(135deg,var(--emerald),var(--emerald-end))"></div><h2>Welcome back, Admin</h2></div>
+    <p class="sec-sub">Here's what's happening in your restaurant today.</p>
+  </div>
+  <div class="section">
+    <div class="stat-wrap">
+      <div class="stat emerald"><div class="icon">&#128736;</div><div class="val">30</div><div class="t">Total Tables</div><div class="trend">&#9650; +2 this month</div></div>
+      <div class="stat indigo"><div class="icon">&#128103;</div><div class="val">12</div><div class="t">Occupied</div><div class="trend" style="color:var(--rose)">&#9660; -3 vs yesterday</div></div>
+      <div class="stat amber"><div class="icon">&#128203;</div><div class="val">45</div><div class="t">Today Orders</div><div class="trend">&#9650; +12% vs last week</div></div>
+      <div class="stat rose"><div class="icon">&#128178;</div><div class="val">₹12,450</div><div class="t">Revenue</div><div class="trend">&#9650; +8% vs last week</div></div>
+    </div>
+  </div>
+  <div class="section">
+    <div class="sec-head"><div class="sec-accent" style="background:linear-gradient(135deg,var(--amber),#d97706)"></div><h2>Quick Actions</h2></div>
+    <p class="sec-sub">Tap any card to open a pro feature.</p>
+    <div class="actions-grid">
+      <div class="action"><div class="circ" style="background:linear-gradient(135deg,var(--indigo),#4f46e5)">&#10133;</div><div class="lbl">Add Menu Item</div></div>
+      <div class="action"><div class="circ" style="background:linear-gradient(135deg,var(--rose),#e11d48)">&#128103;</div><div class="lbl">Manage Staff</div></div>
+      <div class="action"><div class="circ" style="background:linear-gradient(135deg,var(--violet),#7c3aed)">&#9998;</div><div class="lbl">Printer Setup</div></div>
+      <div class="action"><div class="circ" style="background:linear-gradient(135deg,var(--cyan),#0891b2)">&#128209;</div><div class="lbl">View Reports</div></div>
+    </div>
+  </div>
+  <div class="section">
+    <div class="sec-head"><div class="sec-accent" style="background:linear-gradient(135deg,var(--violet),#7c3aed)"></div><h2>Recent Activity</h2></div>
+    <p class="sec-sub">Latest orders and table changes.</p>
+    <div class="activity">
+      <div class="act-item"><div class="avatar" style="background:linear-gradient(135deg,var(--emerald),var(--emerald-end))">&#128100;</div><div class="text"><b>Sarah M.</b> <span>placed order</span></div><div class="ok">&#10004;</div></div>
+      <div class="act-item"><div class="avatar" style="background:linear-gradient(135deg,var(--indigo),#4f46e5)">&#128736;</div><div class="text">Table #7 <span>marked billed</span></div><div class="ok">&#10004;</div></div>
+      <div class="act-item"><div class="avatar" style="background:linear-gradient(135deg,var(--amber),#d97706)">&#128100;</div><div class="text"><b>James K.</b> <span>reserved table</span></div><div class="ok">&#10004;</div></div>
+      <div class="act-item"><div class="avatar" style="background:linear-gradient(135deg,var(--rose),#e11d48)">&#128203;</div><div class="text">Table #12 <span>requested bill</span></div><div class="ok">&#10004;</div></div>
+    </div>
+  </div>
+  <div class="navbar">
+    <div class="nav-item active"><div class="icon">&#127968;</div><div class="lbl">Dashboard</div></div>
+    <div class="nav-item"><div class="icon">&#128736;</div><div class="lbl">Tables</div></div>
+    <div class="nav-item"><div class="icon">&#128203;</div><div class="lbl">Orders</div></div>
+    <div class="nav-item"><div class="icon">&#9998;</div><div class="lbl">Settings</div></div>
+  </div>
+</body>
+</html>
